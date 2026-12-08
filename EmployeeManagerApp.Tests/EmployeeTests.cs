@@ -8,7 +8,7 @@ namespace EmployeeManagerApp.Tests
     public class EmployeeTests
     {
         [Test]
-        public void CalculateAnnualBonus_ValidSalary_ReturnsTenPercent()
+        public void CalculateAnnualBonus_ValidSalary_ReturnsFifteenPercent()
         {
             // 1. ARRANGE: Set up the initial state
             var employee = new Employee { Salary = 60000m };
@@ -18,7 +18,7 @@ namespace EmployeeManagerApp.Tests
             decimal actualBonus = employee.CalculateAnnualBonus();
 
             // 3. ASSERT: Verify the result matches our expectation
-            Assert.AreEqual(expectedBonus, actualBonus);
+            Assert.That(actualBonus, Is.EqualTo(expectedBonus));
         }
 
         [Test]
@@ -29,7 +29,7 @@ namespace EmployeeManagerApp.Tests
 
             // 2. ACT & 3. ASSERT
             // We assert that calling this method with bad data throws an exception
-            Assert.Throws<ArgumentException>(() => employee.CalculateAnnualBonus());
+            Assert.That(() => employee.CalculateAnnualBonus(), Throws.ArgumentException);
         }
     }
 }

@@ -24,7 +24,7 @@ namespace EmployeeManagerApp.Models
                 throw new ArgumentException("Salary cannot be negative.");
             }
             // Bonus is 10% of the salary
-            return Salary * 0.15m;
+            return Salary * 0.10m;
         }
     }
 }
